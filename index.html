@@ -1,0 +1,287 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+#qw{font-family:'Nunito',sans-serif;padding:1rem 0;min-height:400px}
+.sky{background:#e8f4fd;border-radius:24px;padding:1.5rem 1.25rem 1.25rem;position:relative;overflow:hidden;border:2px solid #b3d9f5}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.7}
+.c1{width:80px;height:28px;top:14px;left:30px}
+.c2{width:55px;height:20px;top:8px;left:70px}
+.c3{width:60px;height:22px;top:18px;right:60px}
+.c4{width:45px;height:16px;top:10px;right:80px}
+.sun{position:absolute;top:12px;right:20px;width:44px;height:44px;background:#fcd34d;border-radius:50%;border:3px solid #f59e0b}
+.sun-ray{position:absolute;background:#f59e0b;border-radius:4px}
+.r1{width:4px;height:10px;top:-12px;left:17px}
+.r2{width:4px;height:10px;bottom:-12px;left:17px}
+.r3{width:10px;height:4px;left:-12px;top:17px}
+.r4{width:10px;height:4px;right:-12px;top:17px}
+.r5{width:7px;height:7px;top:-8px;right:-3px;transform:rotate(45deg)}
+.r6{width:7px;height:7px;bottom:-8px;right:-3px;transform:rotate(45deg)}
+.r7{width:7px;height:7px;top:-8px;left:-3px;transform:rotate(45deg)}
+.r8{width:7px;height:7px;bottom:-8px;left:-3px;transform:rotate(45deg)}
+.header{text-align:center;position:relative;z-index:2;margin-bottom:1rem}
+.day-badge{display:inline-block;background:#34d399;color:#064e3b;font-size:12px;font-weight:700;padding:4px 16px;border-radius:20px;margin-bottom:8px;letter-spacing:.5px}
+.quiz-title{font-size:24px;font-weight:800;color:#1e3a5f;line-height:1.2;margin-bottom:2px}
+.quiz-sub{font-size:13px;color:#3b82f6;font-weight:600}
+.flowers-row{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0 12px;position:relative;z-index:2}
+.flower{display:flex;flex-direction:column;align-items:center}
+.petal-ring{position:relative;width:28px;height:28px;margin-bottom:-2px}
+.petal{position:absolute;width:10px;height:14px;background:#86efac;border-radius:50% 50% 40% 40%;transform-origin:50% 100%}
+.p1{transform:rotate(0deg) translateY(-8px)}
+.p2{transform:rotate(72deg) translateY(-8px)}
+.p3{transform:rotate(144deg) translateY(-8px)}
+.p4{transform:rotate(216deg) translateY(-8px)}
+.p5{transform:rotate(288deg) translateY(-8px)}
+.flower-center{width:10px;height:10px;background:#fcd34d;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid #f59e0b;z-index:1}
+.stem{width:3px;background:#22c55e;border-radius:2px}
+.leaf{position:absolute;width:10px;height:6px;background:#4ade80;border-radius:50%;left:3px;top:6px;transform:rotate(-30deg)}
+.meta-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:2}
+.q-num{background:#dbeafe;color:#1d4ed8;font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px}
+.timer-pill{display:flex;align-items:center;gap:5px;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:700;transition:background .3s,color .3s}
+.timer-ok{background:#d1fae5;color:#065f46}
+.timer-warn{background:#fef3c7;color:#92400e}
+.timer-danger{background:#fee2e2;color:#991b1b}
+.prog-wrap{margin-bottom:12px;position:relative;z-index:2}
+.prog-bg{height:10px;background:#bfdbfe;border-radius:20px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#34d399,#3b82f6);transition:width .5s ease}
+.prog-stars{display:flex;justify-content:space-between;margin-top:4px}
+.prog-star{font-size:14px;opacity:.3;transition:opacity .3s}
+.prog-star.lit{opacity:1}
+.q-card{background:#fff;border-radius:20px;padding:1.25rem;border:2px solid #bfdbfe;position:relative;z-index:2}
+.q-icon{font-size:28px;text-align:center;margin-bottom:8px;line-height:1}
+.q-text{font-size:15px;font-weight:700;color:#1e3a5f;text-align:center;margin-bottom:1rem;line-height:1.4}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid #e0f2fe;background:#f0f9ff;cursor:pointer;font-size:13px;font-weight:700;color:#1e3a5f;transition:transform .1s,background .15s,border-color .15s;text-align:left}
+.opt:hover:not(:disabled){background:#dbeafe;border-color:#93c5fd;transform:scale(1.02)}
+.opt:active:not(:disabled){transform:scale(0.97)}
+.opt-letter{min-width:26px;height:26px;border-radius:50%;background:#bfdbfe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.opt.correct{background:#d1fae5;border-color:#34d399}
+.opt.correct .opt-letter{background:#34d399;color:#fff}
+.opt.wrong{background:#fee2e2;border-color:#f87171}
+.opt.wrong .opt-letter{background:#f87171;color:#fff}
+.opt:disabled{cursor:default}
+.feedback{margin-top:10px;padding:10px 14px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.5;display:none;text-align:center}
+.fb-ok{background:#d1fae5;color:#065f46;border:2px solid #34d399}
+.fb-no{background:#fff7ed;color:#92400e;border:2px solid #fcd34d}
+.next-btn{margin-top:12px;width:100%;padding:12px;border-radius:16px;border:none;background:#3b82f6;color:#fff;font-size:15px;font-weight:800;cursor:pointer;display:none;font-family:inherit;transition:background .15s,transform .1s}
+.next-btn:hover{background:#2563eb;transform:scale(1.01)}
+.next-btn:active{transform:scale(0.98)}
+.result-screen{display:none;background:#fff;border-radius:24px;border:2px solid #bfdbfe;padding:1.75rem 1.25rem;text-align:center;position:relative;z-index:2}
+.confetti-row{font-size:22px;letter-spacing:4px;margin-bottom:12px}
+.score-bubble{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid}
+.bubble-perfect{background:#d1fae5;border-color:#34d399}
+.bubble-great{background:#dbeafe;border-color:#60a5fa}
+.bubble-good{background:#fef3c7;border-color:#fbbf24}
+.bubble-try{background:#fee2e2;border-color:#f87171}
+.score-big{font-size:34px;font-weight:800;line-height:1}
+.score-of{font-size:13px;font-weight:600;margin-top:2px}
+.res-title{font-size:20px;font-weight:800;color:#1e3a5f;margin-bottom:6px}
+.res-msg{font-size:14px;color:#64748b;font-weight:600;line-height:1.6;margin-bottom:1.25rem}
+.mistakes-box{background:#fff7ed;border:2px solid #fcd34d;border-radius:16px;padding:1rem;text-align:left;margin-bottom:1.25rem}
+.mis-head{font-size:13px;font-weight:800;color:#92400e;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.mis-item{padding:8px 0;border-top:1px solid #fde68a;font-size:12px;line-height:1.5}
+.mis-item:first-of-type{border-top:none;padding-top:0}
+.mis-q{color:#78350f;font-weight:700;margin-bottom:2px}
+.mis-a{color:#065f46;font-weight:700}
+.retry-btn{padding:12px 36px;border-radius:16px;border:none;background:#34d399;color:#064e3b;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s,transform .1s}
+.retry-btn:hover{background:#10b981;transform:scale(1.02)}
+</style>
+
+<div id="qw">
+<div class="sky">
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="cloud c3"></div><div class="cloud c4"></div>
+  <div class="sun">
+    <div class="sun-ray r1"></div><div class="sun-ray r2"></div>
+    <div class="sun-ray r3"></div><div class="sun-ray r4"></div>
+    <div class="sun-ray r5"></div><div class="sun-ray r6"></div>
+    <div class="sun-ray r7"></div><div class="sun-ray r8"></div>
+  </div>
+  <div class="header">
+    <div class="day-badge">19 апреля — День подснежника</div>
+    <div class="quiz-title">Викторина о подснежнике</div>
+    <div class="quiz-sub">Окружающий мир · 4 класс</div>
+  </div>
+  <div class="flowers-row" id="flowers-row">
+  </div>
+  <div id="quiz-body">
+    <div class="meta-bar">
+      <div class="q-num" id="q-num">Вопрос 1 из 10</div>
+      <div class="timer-pill timer-ok" id="timer-pill">⏱ <span id="t-sec">20</span> сек</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:10%"></div></div>
+      <div class="prog-stars" id="prog-stars"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-icon" id="q-icon">🌱</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn">Дальше →</button>
+    </div>
+  </div>
+  <div class="result-screen" id="result-screen">
+    <div class="confetti-row" id="confetti-row">🌸🌼🌸🌼🌸</div>
+    <div class="score-bubble" id="score-bubble">
+      <div class="score-big" id="score-big">0</div>
+      <div class="score-of" id="score-of">из 10</div>
+    </div>
+    <div class="res-title" id="res-title"></div>
+    <div class="res-msg" id="res-msg"></div>
+    <div class="mistakes-box" id="mistakes-box" style="display:none">
+      <div class="mis-head">📋 Поработай над этими вопросами:</div>
+      <div id="mistakes-list"></div>
+    </div>
+    <button class="retry-btn" onclick="restart()">Сыграть ещё раз!</button>
+  </div>
+</div>
+</div>
+
+<script>
+const qs=[
+  {icon:"🌸",q:"Как называется цветок, которому посвящён праздник 19 апреля?",opts:["Подснежник","Ромашка","Тюльпан","Нарцисс"],ans:0,ok:"Ура! Правильно! Подснежник — главный герой праздника!",no:"Не угадал! Это подснежник — самый смелый весенний цветок!"},
+  {icon:"📚",q:"К какому семейству растений относится подснежник?",opts:["Розоцветные","Амариллисовые","Лилейные","Злаковые"],ans:1,ok:"Отлично! Подснежник — часть семейства Амариллисовые.",no:"Ой! Подснежник относится к семейству Амариллисовые."},
+  {icon:"🎨",q:"Какого цвета бывают цветки подснежника?",opts:["Жёлтого","Розового","Белого","Синего"],ans:2,ok:"Верно! Подснежники белые — как первый снег!",no:"Подснежники белые — именно за это они и получили такое красивое имя!"},
+  {icon:"📅",q:"В какое время года зацветает подснежник?",opts:["Летом","Осенью","Зимой","Ранней весной"],ans:3,ok:"Молодец! Подснежники расцветают прямо из-под снега!",no:"Подснежники расцветают ранней весной, пока кругом ещё лежит снег!"},
+  {icon:"📗",q:"В какую книгу занесён подснежник как редкое растение?",opts:["Зелёную книгу","Красную книгу","Синюю книгу","Золотую книгу"],ans:1,ok:"Правильно! Красная книга охраняет редкие растения и животных.",no:"Подснежник занесён в Красную книгу — его нельзя рвать!"},
+  {icon:"🔢",q:"Сколько лепестков у цветка подснежника?",opts:["4","5","6","8"],ans:2,ok:"Класс! У подснежника 6 лепестков в два ряда по три.",no:"У подснежника 6 лепестков — три внешних и три внутренних!"},
+  {icon:"🌱",q:"Какой орган подснежника зимует под землёй?",opts:["Корень","Луковица","Клубень","Стебель"],ans:1,ok:"Умница! Луковица хранит все питательные вещества зимой.",no:"Подснежник — луковичное растение! Луковица зимует под землёй."},
+  {icon:"❄️",q:"Что помогает подснежнику не замёрзнуть в мороз?",opts:["Тёплая одежда","Снег согревает и особые вещества в клетках","Солнечный свет","Он всё-таки замерзает"],ans:1,ok:"Отлично! Снег — как одеяло, а клетки цветка содержат антифриз!",no:"Снег держит тепло, а в клетках подснежника — природный антифриз!"},
+  {icon:"🐝",q:"Зачем пчёлам нужны подснежники ранней весной?",opts:["Чтобы отдыхать","Ничего не нужно","Первый нектар и пыльца","Укрыться от холода"],ans:2,ok:"Верно! Подснежники — первое угощение для пчёл после зимы!",no:"Подснежники дают пчёлам первый нектар и пыльцу весной!"},
+  {icon:"🗓️",q:"В каком году был учреждён международный День подснежника?",opts:["1984","1996","2001","2010"],ans:0,ok:"Супер! Праздник основан в 1984 году в Великобритании!",no:"День подснежника учредили в 1984 году в британском ботаническом саду!"}
+];
+
+let cur=0,score=0,answered=false,tid=null,tLeft=20,mistakes=[];
+const icons=["🌱","🌿","🌸","🌺","🌼","🌻","🍀","🌾","🌷","🌹"];
+const letters=["А","Б","В","Г"];
+
+function buildFlowers(){
+  const row=document.getElementById('flowers-row');
+  row.innerHTML='';
+  const heights=[32,44,36,50,40,30,48,42,34,46];
+  for(let i=0;i<10;i++){
+    const h=heights[i];
+    const colors=['#86efac','#6ee7b7','#a7f3d0','#bef264','#86efac','#6ee7b7','#a7f3d0','#bef264','#86efac','#6ee7b7'];
+    const pc=colors[i];
+    const f=document.createElement('div');
+    f.className='flower';
+    f.id='fl'+i;
+    f.style.opacity='.35';
+    f.innerHTML=`<div class="petal-ring"><div class="petal p1" style="background:${pc}"></div><div class="petal p2" style="background:${pc}"></div><div class="petal p3" style="background:${pc}"></div><div class="petal p4" style="background:${pc}"></div><div class="petal p5" style="background:${pc}"></div><div class="flower-center"></div></div><div class="stem" style="height:${h}px;position:relative"><div class="leaf"></div></div>`;
+    row.appendChild(f);
+  }
+}
+function buildStars(){
+  const c=document.getElementById('prog-stars');
+  c.innerHTML='';
+  for(let i=0;i<10;i++){const s=document.createElement('span');s.className='prog-star';s.id='st'+i;s.textContent='★';c.appendChild(s);}
+}
+function litStar(i){const s=document.getElementById('st'+i);if(s)s.classList.add('lit');}
+function bloomFlower(i){const f=document.getElementById('fl'+i);if(f)f.style.opacity='1';}
+
+function startTimer(){
+  clearInterval(tid);tLeft=20;renderTimer();
+  tid=setInterval(()=>{tLeft--;renderTimer();if(tLeft<=0){clearInterval(tid);timeUp();}},1000);
+}
+function renderTimer(){
+  const el=document.getElementById('t-sec');
+  const pill=document.getElementById('timer-pill');
+  el.textContent=tLeft;
+  pill.className='timer-pill '+(tLeft>10?'timer-ok':tLeft>5?'timer-warn':'timer-danger');
+}
+function timeUp(){
+  if(answered)return;
+  answered=true;
+  const btns=document.querySelectorAll('.opt');
+  btns[qs[cur].ans].classList.add('correct');
+  btns.forEach(b=>b.disabled=true);
+  showFeedback(false,true);
+  mistakes.push(cur);
+  revealNext();
+}
+function loadQ(){
+  answered=false;
+  const q=qs[cur];
+  document.getElementById('q-num').textContent=`Вопрос ${cur+1} из 10`;
+  document.getElementById('prog-fill').style.width=`${(cur+1)/10*100}%`;
+  document.getElementById('q-icon').textContent=q.icon;
+  document.getElementById('q-text').textContent=q.q;
+  const fb=document.getElementById('feedback');
+  fb.style.display='none';fb.className='feedback';
+  document.getElementById('next-btn').style.display='none';
+  const cont=document.getElementById('opts');
+  cont.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${o}</span>`;
+    b.onclick=()=>pick(i);
+    cont.appendChild(b);
+  });
+  startTimer();
+}
+function pick(i){
+  if(answered)return;
+  answered=true;clearInterval(tid);
+  const q=qs[cur];
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  const ok=(i===q.ans);
+  btns[i].classList.add(ok?'correct':'wrong');
+  if(!ok){btns[q.ans].classList.add('correct');mistakes.push(cur);}
+  else{score++;bloomFlower(cur);litStar(cur);}
+  showFeedback(ok,false);
+  revealNext();
+}
+function showFeedback(ok,timeout){
+  const fb=document.getElementById('feedback');
+  fb.style.display='block';
+  fb.className='feedback '+(ok?'fb-ok':'fb-no');
+  fb.textContent=timeout?'Время вышло! '+qs[cur].no:(ok?qs[cur].ok:qs[cur].no);
+}
+function revealNext(){
+  const nb=document.getElementById('next-btn');
+  nb.style.display='block';
+  nb.textContent=cur<9?'Дальше →':'Узнать результат!';
+}
+document.getElementById('next-btn').onclick=()=>{cur++;if(cur<10)loadQ();else showResult();};
+
+function showResult(){
+  document.getElementById('quiz-body').style.display='none';
+  const rs=document.getElementById('result-screen');
+  rs.style.display='block';
+  document.getElementById('score-big').textContent=score;
+  const sb=document.getElementById('score-bubble');
+  let title,msg,conf,cls;
+  if(score===10){cls='bubble-perfect';title='Ты настоящий знаток природы!';msg='Все 10 правильных ответов — это фантастика!\nТы знаешь о подснежниках всё. Природа гордится тобой!';conf='🏆🌸🌟🌸🏆';}
+  else if(score>=8){cls='bubble-great';title='Отличный результат, умница!';msg='Почти всё правильно — ты уже почти expert!\nЕщё немного — и ты откроешь все секреты природы.';conf='🌸🌼🌟🌼🌸';}
+  else if(score>=6){cls='bubble-good';title='Хорошая работа, исследователь!';msg='Больше половины верно — ты на правильном пути!\nПройди ещё раз и узнаешь ещё больше о дивном цветке.';conf='🌿🌸🌼🌸🌿';}
+  else if(score>=4){cls='bubble-try';title='Не сдавайся, ты справишься!';msg='Природа хранит много тайн — изучи их!\nКаждая ошибка — это маленькое открытие. Попробуй снова!';conf='🌱🌿🌱🌿🌱';}
+  else{cls='bubble-try';title='Самое интересное впереди!';msg='Ещё раз — и ты удивишь всех своими знаниями!\nПодснежник такой удивительный цветок — узнай о нём всё!';conf='🌱🌱🌟🌱🌱';}
+  sb.className='score-bubble '+cls;
+  document.getElementById('confetti-row').textContent=conf;
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-msg').textContent=msg;
+  if(mistakes.length>0){
+    const mb=document.getElementById('mistakes-box');
+    mb.style.display='block';
+    const ml=document.getElementById('mistakes-list');
+    ml.innerHTML='';
+    mistakes.forEach(mi=>{
+      const q=qs[mi];
+      const d=document.createElement('div');
+      d.className='mis-item';
+      d.innerHTML=`<div class="mis-q">${q.icon} ${q.q}</div><div class="mis-a">Правильный ответ: ${q.opts[q.ans]}</div>`;
+      ml.appendChild(d);
+    });
+  }
+}
+function restart(){
+  cur=0;score=0;answered=false;mistakes=[];
+  document.getElementById('result-screen').style.display='none';
+  document.getElementById('quiz-body').style.display='block';
+  buildFlowers();buildStars();loadQ();
+}
+buildFlowers();buildStars();loadQ();
+</script>
